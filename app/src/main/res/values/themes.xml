@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.CelesteMusicAndroid" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">#111316</item>
+    </style>
+</resources>

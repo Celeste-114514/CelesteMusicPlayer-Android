@@ -1,0 +1,220 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, -apple-system, 'Microsoft YaHei UI', sans-serif;
+    --font-sans: 'Manrope', system-ui, -apple-system, 'Microsoft YaHei UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --c-bg: #10131a;
+    --c-rail: #151922;
+    --c-surface: #1b202b;
+    --c-surface-high: #252c3a;
+    --c-border: rgba(255, 255, 255, 0.08);
+    --c-fg: #eef1f7;
+    --c-muted: #98a2b3;
+    --c-accent: #8fb2ff;
+    --c-accent-fg: #0b1325;
+    --c-tonal: #2b354b;
+    --c-tonal-fg: #dce6ff;
+    --c-bar-bg: rgba(24, 28, 36, 0.96);
+    --c-bar-fg: #eef1f7;
+    --c-top-bg: rgba(16, 19, 26, 0.92);
+    --c-radius: 14px;
+    --c-blur: 0px;
+    --c-top-blur: 0px;
+    --c-sat: 100%;
+    --c-top-sat: 100%;
+    --c-glass-highlight: 0;
+    --c-glass-depth: 0.25;
+    --c-ease: cubic-bezier(0.2, 0, 0, 1);
+    --c-duration: 180ms;
+  }
+
+  html[data-motion='biliSpring'] {
+    --c-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --c-duration: 280ms;
+  }
+
+  html[data-motion='reduced'] {
+    --c-ease: linear;
+    --c-duration: 1ms;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--c-bg);
+    color: var(--c-fg);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--c-bg);
+    color: var(--c-fg);
+    margin: 0;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Material 3 default tonal card + optional Frosted / Liquid Glass surfaces */
+.celeste-card {
+  background-color: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--c-radius);
+  transition: background-color var(--c-duration) var(--c-ease),
+    border-color var(--c-duration) var(--c-ease),
+    transform var(--c-duration) var(--c-ease),
+    box-shadow var(--c-duration) var(--c-ease);
+}
+
+.celeste-card-interactive:hover {
+  background-color: var(--c-surface-high);
+}
+
+.celeste-jelly {
+  transition: transform var(--c-duration) var(--c-ease),
+    background-color 160ms ease,
+    opacity 160ms ease;
+}
+
+.celeste-jelly:active {
+  transform: scale(0.97);
+}
+
+html[data-motion='biliSpring'] .celeste-jelly:active {
+  transform: scale(0.94);
+}
+
+html[data-motion='biliSpring'] .celeste-card-interactive:active {
+  transform: scale(0.965);
+}
+
+/* Navigation / Mini-Player Surface (SOLID / BLUR / BiliPai LIQUID GLASS) */
+.celeste-glass {
+  background-color: var(--c-bar-bg);
+  backdrop-filter: blur(var(--c-blur)) saturate(var(--c-sat));
+  -webkit-backdrop-filter: blur(var(--c-blur)) saturate(var(--c-sat));
+  border: 1px solid var(--c-border);
+  transition: background-color 220ms ease, border-radius var(--c-duration) var(--c-ease),
+    transform var(--c-duration) var(--c-ease);
+}
+
+html[data-material='liquidGlass'] .celeste-glass {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, var(--c-glass-highlight)),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 14px 36px -8px rgba(0, 0, 0, var(--c-glass-depth));
+}
+
+html[data-material='frosted'] .celeste-glass {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 10px 28px -8px rgba(0, 0, 0, 0.35);
+}
+
+/* Top Bar Surface (independently configurable from Symfonium top.bar.background.effect) */
+.celeste-topbar {
+  background-color: var(--c-top-bg);
+  backdrop-filter: blur(var(--c-top-blur)) saturate(var(--c-top-sat));
+  -webkit-backdrop-filter: blur(var(--c-top-blur)) saturate(var(--c-top-sat));
+  border-bottom: 1px solid var(--c-border);
+  transition: background-color 200ms ease, padding 200ms var(--c-ease);
+}
+
+/* Hierarchical Drill-in Animation */
+@keyframes celesteDrillIn {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.celeste-drill-in {
+  animation: celesteDrillIn var(--c-duration) var(--c-ease) both;
+}
+
+input[type='range'].celeste-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].celeste-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.28);
+}
+
+input[type='range'].celeste-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 15px;
+  width: 15px;
+  border-radius: 9999px;
+  background: var(--c-accent);
+  border: 2px solid var(--c-bg);
+  margin-top: -5.5px;
+  transition: transform var(--c-duration) var(--c-ease);
+}
+
+input[type='range'].celeste-slider:active::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+
+.pb-safe {
+  padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

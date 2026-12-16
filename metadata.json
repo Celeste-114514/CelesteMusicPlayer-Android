@@ -1,0 +1,5 @@
+{
+  "name": "CelesteMusicAndroid",
+  "description": "Mobile-first Android PWA music player for CelesteMusicPlayer with local audio playback, synced lyrics, 5-band equalizer, and offline library support.",
+  "requestFramePermissions": []
+}
